@@ -40,6 +40,10 @@ I also added and verified:
 - Automated tests covering both normal and invalid requests.
 - Swagger/OpenAPI documentation through FastAPI.
 
+I ran the complete test suite locally and confirmed that all 13 tests passed successfully.
+
+The test run currently reports one Starlette deprecation warning related to the TestClient/httpx integration, but it does not cause any test failures.
+
 One important design choice was to keep storage in memory. The assignment explicitly allows in-memory storage, so adding a database would have increased complexity without being necessary for the requested scope.
 
 ## 3. AI suggestions I did not use
@@ -70,4 +74,7 @@ The test suite was designed to verify the core API behavior independently:
 - Missing-resource handling.
 - Invalid input handling.
 
-The README contains the exact dependency installation, test, and server-start commands required to run the project.
+I verified the application locally using:
+
+```text
+python -m pytest -q
